@@ -50,6 +50,24 @@ Managing job applications manually can be time-consuming for HR teams. The workf
 Completed a recruitment automation workflow that demonstrates how n8n can reduce repetitive HR tasks, improve applicant communication, organize candidate information, and support experience-based shortlisting.
 
 
+## Project Screenshots
+
+### 1. Application Form
+![Application Form](Application%20Form.png)
+
+### 2. Job Tracker Workflow
+![Job Tracker](Job%20Tracker.png)
+
+### 3. Google Sheets – Workflow Data
+![Google Sheet Workflow](Google%20sheet-%20Workflow.png)
+
+### 4. Applicant Confirmation Email
+![Confirmation Email](Confirmation%20Email.png)
+
+### 5. Interview Invitation Email
+![Interview Invitation](Interview%20Invitation.png)
+
+
 ## Note
 
 This project was completed as part of practical AI automation training. This repository documents the workflow, implementation, and learning outcomes.
