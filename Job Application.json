@@ -1,0 +1,1014 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA",
+          "mode": "list",
+          "cachedResultName": "Logistics Hiring — Applications",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 324852346,
+          "mode": "list",
+          "cachedResultName": "Form Responses ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit#gid=324852346"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "id": "5488fc9f-a5ad-4724-898d-5a59e7e6b70f",
+      "name": "Google Sheets Trigger",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -736,
+        -112
+      ],
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "VIfRT5S07fdfuKtM",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3c852124-2d38-46ec-90ca-e8dd7caa4bfb",
+              "name": "Name",
+              "value": "={{$json[\"Name\"].trim()}}",
+              "type": "string"
+            },
+            {
+              "id": "c6a69cd7-6a4e-47e8-90e1-63afe5c4481b",
+              "name": "Email",
+              "value": "={{$json[\"Email\"].trim().toLowerCase()}}",
+              "type": "string"
+            },
+            {
+              "id": "580ba250-4583-4fe1-8dc3-c47e2321ba95",
+              "name": "  Years of Experience  ",
+              "value": "={{ Number(String($json[\"  Years of Experience  \"] ?? \"\").replace(/[^0-9.]/g, \"\")) || 0 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b8b7ad-4fcc-477f-a6ba-7593b351d057",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -496,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json[\"Email\"]}}",
+        "subject": "We've received your application : IRUNA",
+        "emailType": "text",
+        "message": "=Hi {{$json[\"Name\"]}},\n\nThanks for applying for the {{ $('Google Sheets Trigger').item.json['Which position(s) are you interested in?'] }}  role at Iruna Small Logistics.\n\nThis email confirms we've received your application. Our team is reviewing \napplications now, and you'll hear back from us within 5 business days.\n\nIf you have any questions in the meantime, just reply to this email.\n\nBest,\nThe IRUNA Hiring Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -272,
+        -176
+      ],
+      "id": "843e1ed2-425d-43c2-b34f-ed51b774cc35",
+      "name": "Send a message",
+      "webhookId": "7e8d1737-bb15-432f-9b51-37ef373e6c4d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "QbPduarEHX0O6gJ8",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA",
+          "mode": "list",
+          "cachedResultName": "Logistics Hiring — Applications",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 686474134,
+          "mode": "list",
+          "cachedResultName": "HR Application Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit#gid=686474134"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Full Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            " Phone": "={{ $json['Phone number'] }}",
+            "Position": "={{ $json['Which position(s) are you interested in?'] }}",
+            "Years of  Experience": "={{ $json['  Years of Experience  '] }}",
+            "Location": "={{ $json['Current Location  '] }}",
+            "CV Link": "={{ $json['Link to CV or Portfolio  '] }}",
+            "Date Applied": "={{$now.toFormat(\"yyyy-MM-dd\")}}",
+            "Status": "New",
+            "Category": "="
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Phone",
+              "displayName": " Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Position",
+              "displayName": "Position",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Years of  Experience",
+              "displayName": "Years of  Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CV Link",
+              "displayName": "CV Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Applied",
+              "displayName": "Date Applied",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -480,
+        -176
+      ],
+      "id": "12a9d58a-5f17-479b-9057-0460e538865d",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1tpetUNd9oJRmtbU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "Patienceidoko53@gmail.com",
+        "subject": "={{ $('Google Sheets Trigger').item.json.Name }} — {{ $('Google Sheets Trigger').item.json['Which position(s) are you interested in?'] }}",
+        "emailType": "text",
+        "message": "=New application received.\n\nName: {{ $('Google Sheets Trigger').item.json.Name }} \nPosition:{{ $('Google Sheets Trigger').item.json['Which position(s) are you interested in?'] }}  \nExperience: \n{{ $('Google Sheets Trigger').item.json['  Years of Experience  '] }} years\nLocation:{{ $('Google Sheets Trigger').item.json['Current Location  '] }}\nPhone: {{ $('Google Sheets Trigger').item.json['Phone number'] }}\nCV: {{ $('Google Sheets Trigger').item.json['Link to CV or Portfolio  '] }}\nView Application tracker: [https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit?resourcekey=&gid=686474134#gid=686474134]",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -272,
+        96
+      ],
+      "id": "35d9162c-f661-4510-8396-36a1c0227fdd",
+      "name": "Send a message1",
+      "webhookId": "1afc380b-dc53-402d-b98b-f3d1ddfc6080",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "QbPduarEHX0O6gJ8",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Google Sheets Trigger').item.json['  Years of Experience  '] }}",
+                    "rightValue": "={{ 2 }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "id": "5f2c9d8e-eead-41e8-8b79-d4c017d04a21"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Entry Level"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "981db506-e985-4842-b089-7e6ef131f2ba",
+                    "leftValue": "={{ $('Google Sheets Trigger').item.json['  Years of Experience  '] }}",
+                    "rightValue": "={{ 3 }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Mid-level"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "ad47f213-a7b3-4e6d-9011-5df093da64e7",
+                    "leftValue": "={{ $('Google Sheets Trigger').item.json['  Years of Experience  '] }}",
+                    "rightValue": "={{ 6 }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Experienced"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -64,
+        -16
+      ],
+      "id": "829d0e81-c50b-42c9-b6b5-213530a296db",
+      "name": "Switch",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA",
+          "mode": "list",
+          "cachedResultName": "Logistics Hiring — Applications",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 686474134,
+          "mode": "list",
+          "cachedResultName": "HR Application Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit#gid=686474134"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Category": "Entry level",
+            "Status": "On File"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Phone",
+              "displayName": " Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Position",
+              "displayName": "Position",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Years of  Experience",
+              "displayName": "Years of  Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CV Link",
+              "displayName": "CV Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Applied",
+              "displayName": "Date Applied",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        -208
+      ],
+      "id": "1ea9481c-e570-4849-8244-8f7a9f05ff14",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1tpetUNd9oJRmtbU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "Patienceidoko68@gmail.com",
+        "subject": " Update on your application —Iruna Small Logistics ",
+        "emailType": "text",
+        "message": "=Hi {{ $('Google Sheets Trigger').item.json.Name }},  Thank you for your interest in the {{ $('Google Sheets Trigger').item.json['Which position(s) are you interested in?'] }} role.  We're keeping your details on file and will reach out if a suitable  opening comes up. We appreciate you taking the time to apply.  Best, The IRUNA Hiring Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        -208
+      ],
+      "id": "4b82472d-4b48-453b-a59c-03a3a4bf109b",
+      "name": "Send a message2",
+      "webhookId": "d9a9892e-dff8-4eea-9d5c-2cd0d45564a0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "QbPduarEHX0O6gJ8",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA",
+          "mode": "list",
+          "cachedResultName": "Logistics Hiring — Applications",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 686474134,
+          "mode": "list",
+          "cachedResultName": "HR Application Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit#gid=686474134"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Category": "Mid level",
+            "Status": "Interview Invited"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Phone",
+              "displayName": " Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Position",
+              "displayName": "Position",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Years of  Experience",
+              "displayName": "Years of  Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CV Link",
+              "displayName": "CV Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Applied",
+              "displayName": "Date Applied",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        160,
+        -32
+      ],
+      "id": "95a16ef2-054b-4e2a-aac7-acb7cfd503f2",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1tpetUNd9oJRmtbU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "Patienceidoko68@gmail.com",
+        "subject": "Interview invitation — Iruna Small Logistics",
+        "emailType": "text",
+        "message": "=Hi, {{ $('Google Sheets Trigger').item.json.Name }}  Good news — we'd like to invite you for an interview for the  {{ $('Google Sheets Trigger').item.json['Which position(s) are you interested in?'] }} role.  Please pick a time that works for you here: [https://calendar.app.google/txuoEkUymYBBoaMJ9] Looking forward to speaking with you.  \n\nBest, \nThe IRUNA Hiring Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        -32
+      ],
+      "id": "28f067b3-77ed-4409-b026-b5697e94d07c",
+      "name": "Send a message3",
+      "webhookId": "d9a9892e-dff8-4eea-9d5c-2cd0d45564a0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "QbPduarEHX0O6gJ8",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA",
+          "mode": "list",
+          "cachedResultName": "Logistics Hiring — Applications",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 686474134,
+          "mode": "list",
+          "cachedResultName": "HR Application Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit#gid=686474134"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Category": "Experienced level",
+            "Status": "Flagged for Review"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Phone",
+              "displayName": " Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Position",
+              "displayName": "Position",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Years of  Experience",
+              "displayName": "Years of  Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CV Link",
+              "displayName": "CV Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Applied",
+              "displayName": "Date Applied",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        128
+      ],
+      "id": "4de5acde-f560-430a-92d7-e15e07f5f02e",
+      "name": "Update row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1tpetUNd9oJRmtbU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "Patienceidoko53@gmail.com",
+        "subject": "={{ $('Google Sheets Trigger').item.json.Name }}Senior candidate needs review — ",
+        "emailType": "text",
+        "message": "=\n{{ $('Google Sheets Trigger').item.json.Name }} applied for {{ $('Google Sheets Trigger').item.json['Which position(s) are you interested in?'] }} with \n{{ $('Google Sheets Trigger').item.json['  Years of Experience  '] }} years of experience.\n\nThis candidate is in the \"Experienced\" band and needs a quick review \nbefore we send an interview invite (role fit, compensation expectations, seniority match). View Application Tracker: [https://docs.google.com/spreadsheets/d/1zvsuEOLwCL0HgZa_XoC1-F2obYT-Nl4WuNyHBqEZMmA/edit?resourcekey=&gid=686474134#gid=686474134]\n\nBest, \nThe IRUNA Hiring Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        128
+      ],
+      "id": "cb808307-068b-4c8f-96ea-38483fd663ec",
+      "name": "Send a message4",
+      "webhookId": "d9a9892e-dff8-4eea-9d5c-2cd0d45564a0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "QbPduarEHX0O6gJ8",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d7910d1f-98bb-4bab-abba-535839d82ca2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "12e9b62eae166f9024d17369d0493107ed4a766920cbfd479331715227dcf594"
+  },
+  "nodeGroups": [],
+  "id": "gVeFBWJfucYPbMJs",
+  "tags": []
+}
