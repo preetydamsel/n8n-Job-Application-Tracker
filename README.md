@@ -67,6 +67,12 @@ Completed a recruitment automation workflow that demonstrates how n8n can reduce
 ### 5. Interview Invitation Email
 ![Interview Invitation](Interview%20Invitation.png)
 
+## Project Resources & Demo Links
+
+- *Google Application Form:* https://docs.google.com/forms/d/e/1FAIpQLSf1f0XIaaZsaBW0xCPlnx9RHz4hTlF4HQrtGqTUdltLdaghxg/viewform
+
+- *Google Sheets Applicant Tracker:* https://docs.google.com/spreadsheets/d/1okQVLL68eVHjLYAkkvf0vfKsawgjvO5Yy3Gw0Zp_eto/edit?usp=sharing
+
 
 ## Note
 
